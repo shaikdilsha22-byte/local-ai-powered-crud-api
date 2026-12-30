@@ -1,0 +1,25 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables
+.env
+
+# SQLite database files
+database.db
+database.db-journal
+database.db-wal
+database.db-shm
+test_database.db
+*.sqlite3
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,41 @@
+[Unit]
+Description=Local AI-Powered CRUD API (FastAPI + SQLite + Ollama)
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+
+[Service]
+Type=simple
+User=user
+Group=user
+WorkingDirectory=/home/user/.gemini/antigravity/scratch/local-ai-crud-api
+
+# Optional .env file (leading '-' means systemd won't fail if .env is absent)
+EnvironmentFile=-/home/user/.gemini/antigravity/scratch/local-ai-crud-api/.env
+Environment=PYTHONUNBUFFERED=1
+
+# Launch FastAPI via Uvicorn using the project's virtual environment
+ExecStart=/home/user/.gemini/antigravity/scratch/local-ai-crud-api/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# Restart automatically if the application crashes
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+# Send stdout and stderr directly to systemd journal (view with journalctl)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=local-ai-crud-api
+
+# Security hardening (keeps the project directory writable for database.db)
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/user/.gemini/antigravity/scratch/local-ai-crud-api
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
